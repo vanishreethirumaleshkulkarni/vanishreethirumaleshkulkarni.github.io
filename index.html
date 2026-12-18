@@ -406,7 +406,7 @@
           <li class="hide-sm"><a href="#lens" data-scroll-to>Lens</a></li>
           <li class="hide-sm"><a href="#community" data-scroll-to>Community</a></li>
           <li class="hide-sm"><a href="#contact" data-scroll-to>Contact</a></li>
-          <li><a class="cv" href="cv.pdf" download>Download CV</a></li>
+          <li><a class="cv" href="CV%20Vanishree%20Thirumalesh%20Kulkarni.pdf" download>Download CV</a></li>
         </ul>
       </nav>
     </div>
@@ -420,7 +420,7 @@
       <h1><span class="w"><span>Curious</span></span> <span class="w"><span>about</span></span> <span class="w"><span>people,</span></span> <span class="w"><span>technology</span></span> <span class="w"><span>and</span></span> <span class="w"><span>the</span></span> <span class="w"><span>planet.</span></span></h1>
       <p class="lede" data-intro>I'm Vanishree. I studied Computer Science in Bengaluru, spent three years at Daimler Truck working between engineers, plant teams and IT, and finished an MSc in Business Analytics at the University of Edinburgh. Wherever I've been, I've ended up doing the same thing: spotting something small that could be better, and gathering people to fix it with me.</p>
       <div class="cta" data-intro>
-        <a class="btn primary" href="cv.pdf" download>Download CV</a>
+        <a class="btn primary" href="CV%20Vanishree%20Thirumalesh%20Kulkarni.pdf" download>Download CV</a>
         <a class="btn ghost" href="mailto:vanishreethirumaleshkulkarni@gmail.com">Email me</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/vanishreethirumaleshkulkarni/">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/vanishreethirumaleshkulkarni">GitHub</a>
@@ -750,7 +750,7 @@
           <a class="btn primary" href="mailto:vanishreethirumaleshkulkarni@gmail.com">Email me</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/vanishreethirumaleshkulkarni/">LinkedIn</a>
           <a class="btn ghost" href="https://github.com/vanishreethirumaleshkulkarni">GitHub</a>
-          <a class="btn ghost" href="cv.pdf" download>Download CV</a>
+          <a class="btn ghost" href="CV%20Vanishree%20Thirumalesh%20Kulkarni.pdf" download>Download CV</a>
         </div>
       </div>
       <div class="hello-photo reveal"><img src="say-hello.jpg" width="1500" height="840" loading="lazy" alt="Vanishree smiling, leaning on a wooden fence in a park"></div>
@@ -1151,8 +1151,17 @@
 
     // lens: photos unveil as they arrive, and the three columns drift at different speeds
     if (!reduce) {
-      gsap.set('.shot', { clipPath: 'inset(14% 0% 0% 0% round 18px)', opacity: 0 });
-      ScrollTrigger.batch('.shot', { start: 'top 92%', once: true, onEnter: els => gsap.fromTo(els, { clipPath: 'inset(14% 0% 0% 0% round 18px)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1, duration: 1.2, ease: 'expo.out', stagger: .08 }) });
+      // photos are only ever partly hidden, and every one is revealed by an observer, on load, or after a few seconds at the latest
+      const shots = gsap.utils.toArray('.shot');
+      gsap.set(shots, { clipPath: 'inset(10% 0% 0% 0% round 18px)', opacity: .35 });
+      const reveal = el => { if (el._shown) return; el._shown = true; gsap.to(el, { clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1, duration: 1.2, ease: 'expo.out' }); };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px 10% 0px' });
+        shots.forEach(el => io.observe(el));
+      } else shots.forEach(reveal);
+      const revealPassed = () => shots.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) reveal(el); });
+      addEventListener('load', revealPassed);
+      setTimeout(() => shots.forEach(reveal), 6000);
       mm.add('(min-width: 901px)', () => {
         const cols = gsap.utils.toArray('.m-col'), drift = [-70, -190, -110];
         cols.forEach((c, i) => gsap.fromTo(c, { y: 0 }, { y: drift[i], ease: 'none', scrollTrigger: { trigger: '.masonry', start: 'top bottom', end: 'bottom top', scrub: .5 } }));
