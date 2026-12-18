@@ -164,7 +164,10 @@
   .js .fav-copy p { opacity: .22; }
   .js .fav-copy p.lit { opacity: 1; }
   .fav-copy p:last-child { margin-bottom: 0; }
-  .fav-copy .tags { margin-top: 30px; }
+  .fav-photo { margin: -8vh 0 18vh; max-width: 32em; }
+  .fav-photo .ph { border-radius: 22px; overflow: hidden; }
+  .fav-photo img { width: 100%; height: auto; }
+  .fav-photo figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
   /* Work */
   .projects { position: relative; overflow: hidden; }
@@ -191,14 +194,25 @@
   .tg li { font-size: 15px; padding: 7px 14px; border-radius: 999px; background: rgba(234, 242, 239, .05); border: 1px solid var(--line); transition: border-color .3s, background .3s, color .3s; }
   .tg li:hover { border-color: var(--teal); background: rgba(79, 209, 197, .1); }
 
-  /* Through my lens */
-  .lens { padding: 16vh 0 8vh; }
+  /* Through my lens: her photography */
+  .lens { padding: 16vh 0 10vh; }
   .lens-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 64px; }
   .lens-head .sec-lede { margin-top: 0; }
+  .masonry { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 22px); align-items: start; }
+  .m-col { display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 22px); will-change: transform; }
+  .m-col:nth-child(2) { margin-top: 9vh; }
+  .shot { position: relative; border-radius: 18px; overflow: hidden; background: #0F252B; }
+  .shot img, .shot video { width: 100%; height: auto; display: block; transition: transform 1.4s var(--ease); }
+  .shot:hover img, .shot:hover video { transform: scale(1.04); }
+  .shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 14px; font-size: 14px; line-height: 1.35; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+  .shot:hover figcaption, .shot:focus-within figcaption { opacity: 1; transform: none; }
+  @media (hover: none) { .shot figcaption { opacity: 1; transform: none; } }
+
+  /* Places I've wandered: the drifting strip */
+  .places { padding: 10vh 0 8vh; }
   .lens-rows { display: grid; gap: 18px; }
   .lens-row { display: flex; gap: 18px; width: max-content; padding-left: var(--pad); will-change: transform; }
   .lens-row figure { position: relative; height: clamp(260px, 34vw, 460px); border-radius: 22px; overflow: hidden; flex: none; background: #0F252B; }
-  .lens-row.r2 figure { height: clamp(220px, 28vw, 380px); }
   .lens-row img { height: 100%; width: auto; object-fit: cover; transition: transform 1.2s var(--ease); }
   .lens-row figure:hover img { transform: scale(1.04); }
   .lens-row figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 14px; font-size: 14px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
@@ -246,8 +260,11 @@
   .fun-photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
   .fun-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 18px 14px; font-size: 14px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); }
   .fp-coo { grid-row: span 2; }
+  .fun-grid { grid-auto-flow: dense; }
+  .fp-bike { min-height: 240px; }
   .fp-snow { grid-column: span 2; min-height: 320px; }
-  .fp-play { min-height: 320px; }
+  .fp-play { grid-row: span 2; min-height: 420px; }
+  .ff-wide { grid-column: span 2; }
 
   /* Achievements */
   .creds { padding: 20vh 0 8vh; }
@@ -308,11 +325,16 @@
     .proj-track::-webkit-scrollbar { display: none; }
     .proj { width: 84vw; min-height: 400px; scroll-snap-align: center; }
     .tools-grid { grid-template-columns: 1fr; gap: 32px; }
-    .lens-head { grid-template-columns: 1fr; gap: 0; }
+    .lens-head { grid-template-columns: 1fr; gap: 0; margin-bottom: 36px; }
     .lens-head .sec-lede { margin-top: 18px; }
+    .masonry { display: block; columns: 2; column-gap: 10px; }
+    .m-col { display: contents; }
+    .m-col:nth-child(2) { margin-top: 0; }
+    .shot { break-inside: avoid; margin-bottom: 10px; border-radius: 14px; }
+    .shot figcaption { font-size: 12.5px; padding: 32px 10px 9px; }
     .lens-row figure { height: 260px; border-radius: 16px; }
-    .lens-row.r2 figure { height: 210px; }
     .lens-row, .lens-rows { gap: 12px; }
+    .fav-photo { margin: 0 0 8vh; }
     .sarees-grid { grid-template-columns: 1fr 1fr; }
     .sarees-copy { grid-column: 1 / -1; position: relative; top: 0; margin-bottom: 12px; }
     .sarees figure.lower { margin-top: 8vh; }
@@ -324,7 +346,11 @@
     .fun-fact { padding: 20px; font-size: 18px; }
     .fp-coo { grid-row: span 2; }
     .fp-snow { grid-column: 1 / -1; min-height: 220px; }
-    .fp-play { grid-column: 1 / -1; min-height: 360px; }
+    .fp-play { grid-column: 1 / -1; grid-row: auto; min-height: 360px; }
+    .fp-bike { grid-column: 1 / -1; min-height: 200px; }
+    .ff-wide { grid-column: 1 / -1; }
+    .ff3 { grid-column: 1 / -1; }
+    .places { padding-bottom: 2vh; }
     .creds-grid { grid-template-columns: 1fr; }
     .creds-side { position: relative; top: 0; }
     .creds-photo { max-width: 240px; }
@@ -392,7 +418,7 @@
     <div class="wrap hero-inner">
       <p class="hello" data-intro><img src="avatar.jpg" width="160" height="160" alt="">Vanishree Thirumalesh Kulkarni</p>
       <h1><span class="w"><span>Curious</span></span> <span class="w"><span>about</span></span> <span class="w"><span>people,</span></span> <span class="w"><span>technology</span></span> <span class="w"><span>and</span></span> <span class="w"><span>the</span></span> <span class="w"><span>planet.</span></span></h1>
-      <p class="lede" data-intro>I'm Vanishree. I studied computer science in Bengaluru, spent three years at Daimler Truck working between engineers, plant teams and IT, and finished an MSc in Business Analytics at the University of Edinburgh. Two things show up in almost everything I do: making the sustainable choice the practical one, and making people feel they belong.</p>
+      <p class="lede" data-intro>I'm Vanishree. I studied Computer Science in Bengaluru, spent three years at Daimler Truck working between engineers, plant teams and IT, and finished an MSc in Business Analytics at the University of Edinburgh. Wherever I've been, I've ended up doing the same thing: spotting something small that could be better, and gathering people to fix it with me.</p>
       <div class="cta" data-intro>
         <a class="btn primary" href="cv.pdf" download>Download CV</a>
         <a class="btn ghost" href="mailto:vanishreethirumaleshkulkarni@gmail.com">Email me</a>
@@ -415,10 +441,6 @@
         <p>I'm sociable and outgoing, but for a long time I found it hard to open up, and public speaking still asks me to be brave. I've learnt that being honest about that is a strength, not a weakness.</p>
         <p>That idea shaped the spaces I've tried to build. At college I set up a board on the campus lawn called "Walking Past Our Insecurities", where students posted their insecurities on sticky notes. By the end of the day it was covered, and everyone could see they weren't alone.</p>
         <p>The other thread is sustainability. I notice small, everyday waste, and I can't stop wondering how to fix it. One of those moments became my favourite project.</p>
-        <ul class="langs">
-          <span>I speak</span>
-          <li><b>English</b></li><li><b>Hindi</b></li><li><b>Kannada</b></li><li><b>German</b>, learning</li><li><b>Russian</b>, learning</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -443,7 +465,7 @@
             <div class="panel-meta"><span class="idx">01</span><span>Daimler Truck, aerodynamics team</span></div>
             <h2>Taking the clicking out of engineering.</h2>
             <p>As an intern in the aerodynamics team, I learnt how a truck's shape affects its fuel use. Then I noticed engineers clicking through every meshing step by hand, so I turned the software's built-in Java macros into one script that runs the whole process.</p>
-            <ul class="tags"><li>Simcenter STAR-CCM+</li><li>Java macros</li><li>Python</li><li>Ansys</li></ul>
+            <ul class="tags"><li>Simcenter STAR-CCM+</li><li>Java macros</li><li>Python</li></ul>
           </article>
           <article class="panel" data-stage="2">
             <div class="panel-meta"><span class="idx">02</span><span>MSc dissertation, with Ben Moews</span></div>
@@ -480,6 +502,7 @@
       <div class="fav-copy">
         <p>Every time I went shopping, my bags came tied with plastic zip ties that had to be cut off before I could open them. Then, on the assembly line in Germany, I watched workers carry heavy-duty cable ties in their pockets and cut off any that weren't tight enough. Every truck uses hundreds of them to hold its wiring and pipes, and at the end of the truck's life they're cut off and thrown away.</p>
         <p>I went looking for a better material and found a castor-based bio-polyamide (PA 11) from Arkema that could replace the fossil-based PA 12, with a supplier-certified 46% lower carbon footprint. I formed a team of three and pitched it at EcoSprint, Daimler Truck's sustainable vehicle design challenge. We won first place.</p>
+        <figure class="fav-photo"><div class="ph"><img src="ecosprint-team.jpg" width="1202" height="714" loading="lazy" alt="Vanishree and her two EcoSprint teammates in green team shirts, smiling beside the e-bike in front of a moss wall"></div><figcaption>Our EcoSprint team. Each of us won an e-bike.</figcaption></figure>
         <p>Then came the real work. The design belonged to Daimler Truck North America, the material to Arkema and the moulds to HellermannTyton. When HellermannTyton said no to a trial, we kept talking until Arkema agreed to fund the mould, and prototype ties went into vehicle testing. It taught me that a good idea is only the start: change happens when the technical, commercial and human sides line up.</p>
       </div>
     </div>
@@ -535,13 +558,13 @@
 
   <section class="tools" id="tools">
     <div class="wrap">
-      <h2 class="sec-title" data-split>Tools and technologies</h2>
+      <h2 class="sec-title" data-split>Tools and Technologies</h2>
       <div class="tools-grid">
-        <div class="tg"><h3>Data and analytics</h3><ul><li>Python (pandas, Keras)</li><li>SQL</li><li>Jupyter</li><li>Power BI</li><li>Grafana</li><li>Machine learning</li><li>Time-series forecasting</li><li>Clustering (HDBSCAN)</li><li>Panel regression</li><li>Optimisation (MILP)</li></ul></div>
-        <div class="tg"><h3>Enterprise platforms</h3><ul><li>SharePoint Online</li><li>Power Automate</li><li>Siemens Tecnomatix</li><li>SQL Server</li></ul></div>
-        <div class="tg"><h3>Engineering and simulation</h3><ul><li>Simcenter STAR-CCM+</li><li>Ansys</li></ul></div>
+        <div class="tg"><h3>Data and Analytics</h3><ul><li>Python (pandas, Keras)</li><li>SQL</li><li>Jupyter</li><li>Power BI</li><li>Grafana</li><li>Machine learning</li><li>Time-series forecasting</li><li>Clustering (HDBSCAN)</li><li>Panel regression</li><li>Optimisation (MILP)</li></ul></div>
+        <div class="tg"><h3>Enterprise Platforms</h3><ul><li>SharePoint Online</li><li>Power Automate</li><li>SQL Server</li></ul></div>
+        <div class="tg"><h3>Engineering and Simulation</h3><ul><li>Siemens Tecnomatix</li><li>Simcenter STAR-CCM+</li></ul></div>
         <div class="tg"><h3>Development</h3><ul><li>XML</li><li>XSLT</li><li>Java macros</li><li>Blockchain (SHA-256)</li></ul></div>
-        <div class="tg"><h3>Ways of working</h3><ul><li>Agile (Scrum and Kanban)</li><li>Jira</li><li>Confluence</li><li>User workshops</li><li>User training</li></ul></div>
+        <div class="tg"><h3>Ways of Working</h3><ul><li>Agile (Scrum and Kanban)</li><li>Jira</li><li>Confluence</li><li>User workshops</li><li>User training</li></ul></div>
         <div class="tg"><h3>Everyday</h3><ul><li>Microsoft Office</li><li>Generative AI tools, with every output checked</li></ul></div>
       </div>
     </div>
@@ -550,7 +573,41 @@
   <section class="lens" id="lens">
     <div class="wrap lens-head">
       <h2 class="sec-title" data-split>Through my lens</h2>
-      <p class="sec-lede">I love photography: quiet streets, old stone against a blue sky, morning light through a window, and the places I've wandered, from the Scottish Highlands to the Black Forest.</p>
+      <p class="sec-lede">I love photography: quiet streets, old stone against a blue sky, tea by the window, temples in the mountains. Here are a few of my favourites.</p>
+    </div>
+    <div class="wrap">
+      <div class="masonry">
+        <div class="m-col">
+          <figure class="shot"><img src="himalayan-peaks.jpg" width="1080" height="636" loading="lazy" alt="Snow-covered Himalayan peaks in warm, low light"><figcaption>Himalayan peaks, Uttarakhand</figcaption></figure>
+          <figure class="shot"><img src="ramsay-garden.jpg" width="788" height="1400" loading="lazy" alt="White and red-trimmed turreted buildings of Ramsay Garden above bare winter trees"><figcaption>Ramsay Garden, Edinburgh</figcaption></figure>
+          <figure class="shot"><img src="tea-with-a-view.jpg" width="936" height="1400" loading="lazy" alt="A glass mug of tea on a windowsill overlooking rooftops and autumn trees"><figcaption>Tea with a view, three days after finally finding the strainer</figcaption></figure>
+          <figure class="shot"><img src="tungnath-temple.jpg" width="945" height="1400" loading="lazy" alt="A stone temple with a colourful doorway above fresh snow under a deep blue sky"><figcaption>Tungnath, the world's highest Shiva temple</figcaption></figure>
+          <figure class="shot"><img src="dean-village-view.jpg" width="720" height="1280" loading="lazy" alt="The Water of Leith running past old buildings in Dean Village"><figcaption>Dean Village, Edinburgh</figcaption></figure>
+          <figure class="shot"><img src="afternoon-light.jpg" width="920" height="1400" loading="lazy" alt="A sunlit Edinburgh street of tall stone tenements with red berries in the foreground"><figcaption>Afternoon light, Edinburgh</figcaption></figure>
+        </div>
+        <div class="m-col">
+          <figure class="shot"><video class="lens-video" src="day6-river.mp4" poster="day6-river-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Sunlight through trees beside a fast green river"></video><figcaption>Day 6, by the river</figcaption></figure>
+          <figure class="shot"><img src="edinburgh-castle.jpg" width="923" height="1400" loading="lazy" alt="Edinburgh Castle on its rock above autumn trees"><figcaption>Edinburgh Castle</figcaption></figure>
+          <figure class="shot"><img src="summer-is-here.jpg" width="788" height="1400" loading="lazy" alt="A punnet of strawberries held up against a sunny Edinburgh street"><figcaption>Summer is here</figcaption></figure>
+          <figure class="shot"><img src="tungnath-trek.jpg" width="928" height="1400" loading="lazy" alt="Tall trees casting shadows across a snowy trail"><figcaption>On the Tungnath trek</figcaption></figure>
+          <figure class="shot"><img src="old-town-spire.jpg" width="788" height="1400" loading="lazy" alt="A church spire and stone tenements against a bright blue sky with clouds"><figcaption>Blue skies over the Old Town</figcaption></figure>
+        </div>
+        <div class="m-col">
+          <figure class="shot"><img src="jageshwar-dham.jpg" width="963" height="1400" loading="lazy" alt="An ancient stone temple beneath tall deodar trees in the mist"><figcaption>Jageshwar Dham, Uttarakhand</figcaption></figure>
+          <figure class="shot"><img src="princes-street.jpg" width="1400" height="797" loading="lazy" alt="Looking down over Princes Street and Edinburgh's New Town on a grey day"><figcaption>Princes Street from above</figcaption></figure>
+          <figure class="shot"><img src="autumn-path.jpg" width="788" height="1400" loading="lazy" alt="A path curving under golden autumn trees"><figcaption>An autumn walk</figcaption></figure>
+          <figure class="shot"><img src="old-college.jpg" width="720" height="1280" loading="lazy" alt="The dome of Old College with its golden statue on top"><figcaption>Old College, University of Edinburgh</figcaption></figure>
+          <figure class="shot"><img src="serene-days.jpg" width="952" height="1400" loading="lazy" alt="A lone bench in a sunny park under a large tree"><figcaption>Serene days</figcaption></figure>
+          <figure class="shot"><img src="rushing-water.jpg" width="720" height="1280" loading="lazy" alt="White water rushing over dark rocks"><figcaption>Rushing water</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="places" id="places">
+    <div class="wrap lens-head">
+      <h2 class="sec-title" data-split>Places I've wandered</h2>
+      <p class="sec-lede">From the Scottish Highlands and Edinburgh's closes to the Black Forest and the Himalayas.</p>
     </div>
     <div class="lens-rows">
       <div class="lens-row">
@@ -561,6 +618,7 @@
         <figure><img src="glencoe-three-sisters.jpg" width="1125" height="1500" alt="Vanishree standing on a stone wall beneath the Three Sisters in Glencoe"><figcaption>The Three Sisters, Glencoe</figcaption></figure>
         <figure><img src="black-forest.jpg" width="1000" height="1500" alt="Vanishree smiling above a forest lake in the Black Forest"><figcaption>Black Forest, Germany</figcaption></figure>
         <figure><img src="glencoe-wind.jpg" width="840" height="1500" alt="Vanishree in a windswept coat on a Highland road beneath a mountain"><figcaption>Windswept in the Highlands</figcaption></figure>
+        <figure><img src="himalayas-peaceful.jpg" width="1080" height="1490" loading="lazy" alt="Vanishree in a checked blazer looking out over snowy Himalayan peaks"><figcaption>Peaceful, in the Himalayas</figcaption></figure>
         <figure><img src="german-riverside.jpg" width="1000" height="1500" alt="Vanishree sitting by a river weir in Germany at sunset"><figcaption>By the river in Germany</figcaption></figure>
       </div>
     </div>
@@ -645,11 +703,12 @@
         <div class="fun-grid">
           <figure class="fun-tile fun-photo fp-coo"><img src="highland-coo.jpg" width="844" height="1500" loading="lazy" alt="Vanishree hugging a giant Highland cow soft toy in a shop"><figcaption>Made a fluffy friend in Scotland</figcaption></figure>
           <div class="fun-tile fun-fact ff1"><small>Fun fact</small>I won an e-bike for a bioplastic idea.</div>
+          <figure class="fun-tile fun-photo fp-bike"><img src="ebike.jpg" width="1178" height="672" loading="lazy" alt="Vanishree sitting on her green and black e-bike in front of a moss wall"><figcaption>The e-bike itself</figcaption></figure>
           <div class="fun-tile fun-fact ff2"><small>Fun fact</small>I speak English, Hindi and Kannada, and I'm learning German and Russian.</div>
           <div class="fun-tile fun-fact ff3"><small>Fun fact</small>I'm a Rajya Puraskar Guide from my Scouts and Guides days.</div>
-          <div class="fun-tile fun-fact ff4"><small>Fun fact</small>I'm still working on public speaking, and I say yes to it anyway.</div>
           <figure class="fun-tile fun-photo fp-snow"><img src="first-snow.jpg" width="1500" height="840" loading="lazy" alt="Vanishree laughing with her arms wide open in falling snow at night"><figcaption>Snow day, pure joy</figcaption></figure>
           <figure class="fun-tile fun-photo fp-play"><img src="playground.jpg" width="1128" height="1500" loading="lazy" alt="Vanishree waving from inside a rope climbing frame in a park"><figcaption>Never too old for a climbing frame</figcaption></figure>
+          <div class="fun-tile fun-fact ff4 ff-wide"><small>Fun fact</small>I'm still working on public speaking, and I say yes to it anyway.</div>
         </div>
       </div>
     </div>
@@ -1090,9 +1149,27 @@
     // tools: tags arrive in a quick cascade
     if (!reduce) document.querySelectorAll('.tg').forEach(g => gsap.from(g.querySelectorAll('li'), { opacity: 0, y: 14, duration: .7, ease: 'expo.out', stagger: .035, scrollTrigger: { trigger: g, start: 'top 85%' } }));
 
-    // lens: the photo strip drifts sideways as you scroll past
+    // lens: photos unveil as they arrive, and the three columns drift at different speeds
+    if (!reduce) {
+      gsap.set('.shot', { clipPath: 'inset(14% 0% 0% 0% round 18px)', opacity: 0 });
+      ScrollTrigger.batch('.shot', { start: 'top 92%', once: true, onEnter: els => gsap.fromTo(els, { clipPath: 'inset(14% 0% 0% 0% round 18px)', opacity: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1, duration: 1.2, ease: 'expo.out', stagger: .08 }) });
+      mm.add('(min-width: 901px)', () => {
+        const cols = gsap.utils.toArray('.m-col'), drift = [-70, -190, -110];
+        cols.forEach((c, i) => gsap.fromTo(c, { y: 0 }, { y: drift[i], ease: 'none', scrollTrigger: { trigger: '.masonry', start: 'top bottom', end: 'bottom top', scrub: .5 } }));
+      });
+    }
+    // the river clip plays only while it is on screen
+    const vid = document.querySelector('.lens-video');
+    if (vid && !reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) { vid.preload = 'auto'; vid.play().catch(() => {}); } else vid.pause(); }, { threshold: .25 }).observe(vid);
+    }
+
+    // places: the strip drifts sideways as you scroll past
     const row = document.querySelector('.lens-row');
-    if (row && !reduce) gsap.fromTo(row, { x: 0 }, { x: () => -(row.scrollWidth - document.documentElement.clientWidth + 40), ease: 'none', scrollTrigger: { trigger: '.lens', start: 'top bottom', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
+    if (row && !reduce) gsap.fromTo(row, { x: 0 }, { x: () => -(row.scrollWidth - document.documentElement.clientWidth + 40), ease: 'none', scrollTrigger: { trigger: '.places', start: 'top bottom', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
+
+    // EcoSprint team photo unveils
+    if (!reduce) gsap.fromTo('.fav-photo .ph', { clipPath: 'inset(100% 0% 0% 0% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.fav-photo', start: 'top 85%' } });
 
     // sarees: photos unveil from the bottom, with a little depth
     if (!reduce) document.querySelectorAll('.reveal-img').forEach((f, i) => {
