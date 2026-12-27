@@ -293,8 +293,55 @@
   .foot { margin-top: auto; padding-top: 80px; padding-bottom: 32px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
   .js .reveal { opacity: 0; transform: translateY(40px); }
 
+
+  /* Focus areas */
+  .focus { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 0; margin: -14px 0 30px; font-size: 14px; color: var(--muted); }
+  .focus li { padding: 0 14px; border-left: 1px solid rgba(234, 242, 239, .22); line-height: 1.2; }
+  .focus li:first-child { padding-left: 0; border-left: 0; }
+
+  /* Case-study buttons */
+  .cs-open { font: inherit; font-size: 14.5px; font-weight: 500; color: var(--text); background: rgba(234, 242, 239, .04); border: 1px solid rgba(234, 242, 239, .22);
+             border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: border-color .3s, background .3s, transform .35s var(--ease); }
+  .cs-open:hover { border-color: var(--teal); background: rgba(79, 209, 197, .1); transform: translateY(-1px); }
+  .proj .cs-open { margin-top: 18px; align-self: flex-start; }
+  .proj .text-link + .cs-open { margin-top: 14px; }
+  .panel-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 20px; }
+  .panel .panel-links .text-link { margin-top: 0; }
+  .fav-cta { margin-top: -8vh; }
+
+  /* Case-study panel */
+  .cs { position: fixed; inset: 0; z-index: 70; }
+  .cs[hidden] { display: none; }
+  .cs-backdrop { position: absolute; inset: 0; background: rgba(4, 11, 13, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .cs-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(720px, 100%); overflow-y: auto; overscroll-behavior: contain;
+              background: linear-gradient(180deg, #0D2228, #0A181D 40%); border-left: 1px solid var(--line); box-shadow: -40px 0 80px -40px rgba(0, 0, 0, .6); outline: none; }
+  .cs-inner { padding: 72px clamp(24px, 5vw, 64px) 64px; }
+  .cs-close { position: sticky; top: 18px; float: right; margin: 18px 18px 0 0; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line);
+              background: rgba(8, 21, 26, .7); color: var(--text); cursor: pointer; display: grid; place-items: center; transition: border-color .3s, transform .4s var(--ease); z-index: 2; }
+  .cs-close:hover { border-color: var(--teal); transform: rotate(90deg); }
+  .cs-close path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .cs-meta { font-size: 14px; color: var(--teal); margin-bottom: 14px; }
+  .cs-title { font-size: clamp(32px, 4vw, 52px); font-weight: 500; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; margin-bottom: 40px; }
+  .cs-sec { display: grid; grid-template-columns: 150px 1fr; gap: 8px 28px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .cs-sec h3 { font-size: 14px; font-weight: 500; color: var(--muted); padding-top: 3px; }
+  .cs-sec p { font-size: 16.5px; line-height: 1.65; color: var(--soft); text-wrap: pretty; }
+  .cs-sec .tags { margin-top: 0; }
+  .cs-sec.results p { color: var(--text); }
+  .cs-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .cs-next { font: inherit; font-size: 15px; font-weight: 600; color: var(--night); background: var(--text); border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; margin-left: auto; transition: background .25s, transform .35s var(--ease); }
+  .cs-next:hover { background: #fff; transform: translateY(-1px); }
+  html.cs-lock, html.cs-lock body { overflow: hidden; }
+  .cs-foot [hidden] { display: none !important; }
+
   @media (max-width: 1200px) { .nav ul { gap: 18px; } .nav ul a { font-size: 14px; } }
   @media (max-width: 900px) {
+    .focus { margin: -16px 0 22px; font-size: 13px; }
+    .focus li { padding: 0 10px; }
+    .cs-sec { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
+    .cs-sec p { font-size: 15.5px; }
+    .cs-inner { padding-top: 24px; }
+    .fav-cta { margin-top: 0; }
+    .panel-links { margin-top: 14px; }
     .nav ul li.hide-sm { display: none; }
     .hero { justify-content: flex-end; padding-top: 0; }
     .hero-inner { flex: 0; padding-top: 40vh; }
@@ -373,25 +420,23 @@
     <div class="ticker-track">
       <div class="ticker-group">
         <span class="ticker-item">The Edinburgh Award: Climate and Sustainability Leadership</span>
-        <span class="ticker-item">First place, EcoSprint 1.0</span>
+        <span class="ticker-item">First Place, EcoSprint 1.0</span>
         <span class="ticker-item">Women Innovator, World IP Day</span>
-        <span class="ticker-item">Best Presentation, IPL scheduling project</span>
-        <span class="ticker-item">Session chair, Decarbonisation Pathways Conference</span>
+        <span class="ticker-item">Best Presentation, IPL Scheduling Project</span>
+        <span class="ticker-item">Session Chair, Decarbonisation Pathways Conference</span>
         <span class="ticker-item">The Edinburgh Award: Global Employability</span>
         <span class="ticker-item">MSc Business Analytics, University of Edinburgh</span>
         <span class="ticker-item">Rajya Puraskar Guide</span>
-        <span class="ticker-item">Won an e-bike for a bioplastic idea</span>
       </div>
       <div class="ticker-group" aria-hidden="true">
         <span class="ticker-item">The Edinburgh Award: Climate and Sustainability Leadership</span>
-        <span class="ticker-item">First place, EcoSprint 1.0</span>
+        <span class="ticker-item">First Place, EcoSprint 1.0</span>
         <span class="ticker-item">Women Innovator, World IP Day</span>
-        <span class="ticker-item">Best Presentation, IPL scheduling project</span>
-        <span class="ticker-item">Session chair, Decarbonisation Pathways Conference</span>
+        <span class="ticker-item">Best Presentation, IPL Scheduling Project</span>
+        <span class="ticker-item">Session Chair, Decarbonisation Pathways Conference</span>
         <span class="ticker-item">The Edinburgh Award: Global Employability</span>
         <span class="ticker-item">MSc Business Analytics, University of Edinburgh</span>
         <span class="ticker-item">Rajya Puraskar Guide</span>
-        <span class="ticker-item">Won an e-bike for a bioplastic idea</span>
       </div>
     </div>
   </div>
@@ -417,11 +462,12 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <p class="hello" data-intro><img src="avatar.jpg" width="160" height="160" alt="">Vanishree Thirumalesh Kulkarni</p>
-      <h1><span class="w"><span>Curious</span></span> <span class="w"><span>about</span></span> <span class="w"><span>people,</span></span> <span class="w"><span>technology</span></span> <span class="w"><span>and</span></span> <span class="w"><span>the</span></span> <span class="w"><span>planet.</span></span></h1>
+      <ul class="focus" data-intro aria-label="Focus areas"><li>Business Analytics</li><li>Technology</li><li>Digital Transformation</li><li>Sustainability</li></ul>
+      <h1><span class="w"><span>Curious</span></span> <span class="w"><span>about</span></span> <span class="w"><span>People,</span></span> <span class="w"><span>Technology</span></span> <span class="w"><span>and</span></span> <span class="w"><span>the</span></span> <span class="w"><span>Planet.</span></span></h1>
       <p class="lede" data-intro>I'm Vanishree. I studied Computer Science in Bengaluru, spent three years at Daimler Truck working between engineers, plant teams and IT, and finished an MSc in Business Analytics at the University of Edinburgh. Wherever I've been, I've ended up doing the same thing: spotting something small that could be better, and gathering people to fix it with me.</p>
       <div class="cta" data-intro>
         <a class="btn primary" href="CV%20Vanishree%20Thirumalesh%20Kulkarni.pdf" download>Download CV</a>
-        <a class="btn ghost" href="mailto:vanishreethirumaleshkulkarni@gmail.com">Email me</a>
+        <a class="btn ghost" href="mailto:vanishreethirumaleshkulkarni@gmail.com">Email Me</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/vanishreethirumaleshkulkarni/">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/vanishreethirumaleshkulkarni">GitHub</a>
       </div>
@@ -433,10 +479,10 @@
     <div class="wrap about-grid">
       <figure class="portrait">
         <div class="frame"><img src="portrait.jpg" width="780" height="975" alt="Vanishree smiling in her graduation gown and silk saree, holding flowers and her degree scroll, outside McEwan Hall at night"></div>
-        <figcaption>Graduation night, University of Edinburgh</figcaption>
+        <figcaption>Graduation Night, University of Edinburgh</figcaption>
       </figure>
       <div class="about-copy">
-        <h2 class="sr-only" id="about-title">About me</h2>
+        <h2 class="sr-only" id="about-title">About Me</h2>
         <p class="statement" data-scrub>I grew up in India, surrounded by different languages, festivals and ways of seeing things, and I think that's where my curiosity about people comes from.</p>
         <p>I'm sociable and outgoing, but for a long time I found it hard to open up, and public speaking still asks me to be brave. I've learnt that being honest about that is a strength, not a weakness.</p>
         <p>That idea shaped the spaces I've tried to build. At college I set up a board on the campus lawn called "Walking Past Our Insecurities", where students posted their insecurities on sticky notes. By the end of the day it was covered, and everyone could see they weren't alone.</p>
@@ -447,7 +493,7 @@
 
   <section class="journey-intro">
     <div class="wrap">
-      <h2 class="sec-title" data-split>Engineer by training, analyst by habit, always looking for the greener option.</h2>
+      <h2 class="sec-title" data-split>Engineer by Training, Analyst by Habit, Always Looking for the Greener Option.</h2>
       <p class="sec-lede">Three problems I've loved working on, from a truck's aerodynamics to a city's streets to the carbon market.</p>
     </div>
   </section>
@@ -462,24 +508,25 @@
         </div>
         <div class="panels">
           <article class="panel" data-stage="1">
-            <div class="panel-meta"><span class="idx">01</span><span>Daimler Truck, aerodynamics team</span></div>
-            <h2>Taking the clicking out of engineering.</h2>
+            <div class="panel-meta"><span class="idx">01</span><span>Daimler Truck, Aerodynamics Team</span></div>
+            <h2>Taking the Clicking out of Engineering.</h2>
             <p>As an intern in the aerodynamics team, I learnt how a truck's shape affects its fuel use. Then I noticed engineers clicking through every meshing step by hand, so I turned the software's built-in Java macros into one script that runs the whole process.</p>
-            <ul class="tags"><li>Simcenter STAR-CCM+</li><li>Java macros</li><li>Python</li></ul>
+            <ul class="tags"><li>Simcenter STAR-CCM+</li><li>Java Macros</li><li>Python</li></ul>
+            <div class="panel-links"><button class="cs-open" type="button" data-cs="cfd">Read the Case Study</button></div>
           </article>
           <article class="panel" data-stage="2">
-            <div class="panel-meta"><span class="idx">02</span><span>MSc dissertation, with Ben Moews</span></div>
-            <h2>Do crime hotspots move when businesses close?</h2>
+            <div class="panel-meta"><span class="idx">02</span><span>MSc Dissertation, with Ben Moews</span></div>
+            <h2>Do Crime Hotspots Move When Businesses Close?</h2>
             <p>I mapped 23 years of crime in Chicago against business openings and closures. The answer surprised me: when businesses close, crime doesn't move somewhere else. It digs in, and hotspots get more intense. I turned the findings into policy ideas, and checked every AI-assisted output myself.</p>
-            <ul class="tags"><li>Python</li><li>HDBSCAN clustering</li><li>Panel regression</li><li>Open data APIs</li></ul>
-            <a class="text-link" href="https://github.com/vanishreethirumaleshkulkarni/Business-Landscape-Change-and-Crime-HotSpot-Evolution-A-Density-Spatiotemporal-Analysis-Of-Chicago">See the code</a>
+            <ul class="tags"><li>Python</li><li>HDBSCAN Clustering</li><li>Panel Regression</li><li>Open Data APIs</li></ul>
+            <div class="panel-links"><button class="cs-open" type="button" data-cs="chicago">Read the Case Study</button><a class="text-link" href="https://github.com/vanishreethirumaleshkulkarni/Business-Landscape-Change-and-Crime-HotSpot-Evolution-A-Density-Spatiotemporal-Analysis-Of-Chicago">See the Code</a></div>
           </article>
           <article class="panel" data-stage="3">
-            <div class="panel-meta"><span class="idx">03</span><span>MSc research, with Prof. Luca Taschini and Dr Adam Ntakaris</span></div>
-            <h2>Can you predict tomorrow's carbon price?</h2>
+            <div class="panel-meta"><span class="idx">03</span><span>MSc Research, with Prof. Luca Taschini and Dr Adam Ntakaris</span></div>
+            <h2>Can You Predict Tomorrow's Carbon Price?</h2>
             <p>EU companies buy permits to emit carbon, and those permits trade every day like shares. I asked whether yesterday's energy prices, trader positions, auction results and options data could tell us where the price goes tomorrow. My neural network beat both a coin flip and the standard baseline, and taught me to test my own assumptions.</p>
-            <ul class="tags"><li>Python</li><li>Keras</li><li>Time-series forecasting</li><li>Backtesting</li></ul>
-            <a class="text-link" href="https://github.com/vanishreethirumaleshkulkarni/EUA">See the code</a>
+            <ul class="tags"><li>Python</li><li>Keras</li><li>Time-series Forecasting</li><li>Backtesting</li></ul>
+            <div class="panel-links"><button class="cs-open" type="button" data-cs="carbon">Read the Case Study</button><a class="text-link" href="https://github.com/vanishreethirumaleshkulkarni/EUA">See the Code</a></div>
           </article>
         </div>
       </div>
@@ -491,7 +538,7 @@
   <section class="fav" id="favourite">
     <div class="wrap fav-grid">
       <div class="fav-side">
-        <h2 class="sec-title" data-split>The story behind my favourite project</h2>
+        <h2 class="sec-title" data-split>The Story behind My Favourite Project</h2>
         <svg class="tie" viewBox="0 0 320 300" aria-hidden="true">
           <path class="loop" d="M150 52 C 70 56, 28 118, 34 176 C 42 246, 112 282, 178 270 C 246 258, 290 204, 284 142 C 279 92, 238 58, 186 52"/>
           <rect class="head" x="150" y="38" width="36" height="28" rx="6"/>
@@ -504,6 +551,7 @@
         <p>I went looking for a better material and found a castor-based bio-polyamide (PA 11) from Arkema that could replace the fossil-based PA 12, with a supplier-certified 46% lower carbon footprint. I formed a team of three and pitched it at EcoSprint, Daimler Truck's sustainable vehicle design challenge. We won first place.</p>
         <figure class="fav-photo"><div class="ph"><img src="ecosprint-team.jpg" width="1202" height="714" loading="lazy" alt="Vanishree and her two EcoSprint teammates in green team shirts, smiling beside the e-bike in front of a moss wall"></div><figcaption>Our EcoSprint team. Each of us won an e-bike.</figcaption></figure>
         <p>Then came the real work. The design belonged to Daimler Truck North America, the material to Arkema and the moulds to HellermannTyton. When HellermannTyton said no to a trial, we kept talking until Arkema agreed to fund the mould, and prototype ties went into vehicle testing. It taught me that a good idea is only the start: change happens when the technical, commercial and human sides line up.</p>
+        <div class="fav-cta"><button class="cs-open" type="button" data-cs="ecosprint">Read the Full Case Study</button></div>
       </div>
     </div>
   </section>
@@ -517,40 +565,46 @@
       <div class="proj-track">
         <article class="proj" data-tone="truck">
           <p class="proj-org">Daimler Truck</p>
-          <h3>Moving people to new tools</h3>
+          <h3>Moving People to New Tools</h3>
           <p>My first independent project was moving a team's site from SharePoint Server to SharePoint Online. I gathered what people needed, worked within strict security and data-privacy rules, built the new site with a simple Power Automate flow, and then trained the users with videos and Confluence guides so they could find their way on their own.</p>
           <ul class="tags"><li>SharePoint Online</li><li>Power Automate</li><li>Confluence</li><li>Kanban</li></ul>
+          <button class="cs-open" type="button" data-cs="sharepoint">Read the Case Study</button>
         </article>
         <article class="proj" data-tone="truck">
           <p class="proj-org">Daimler Truck</p>
-          <h3>Building what planners asked for</h3>
+          <h3>Building What Planners Asked For</h3>
           <p>Plant planners relied on extra applications that were due to be retired after the split from Mercedes-Benz. I built custom features in Siemens Tecnomatix for them, including a one-click importer that brings 3D engineering drawings straight in. I also led a small team supporting users in Germany, the USA and India.</p>
           <ul class="tags"><li>Siemens Tecnomatix</li><li>XML</li><li>XSLT</li><li>Jira</li><li>Scrum</li></ul>
+          <button class="cs-open" type="button" data-cs="tecnomatix">Read the Case Study</button>
         </article>
         <article class="proj" data-tone="truck">
           <p class="proj-org">Daimler Truck</p>
-          <h3>Making data speak up</h3>
+          <h3>Making Data Speak Up</h3>
           <p>In the plant IT team, I built a prototype that watches sensor data and emails the right person when values go missing or look wrong. I also improved the supplier quality dashboard, which flags supplier parts that fall outside agreed limits, and set it up so each person sees only their own data.</p>
           <ul class="tags"><li>Python</li><li>SQL Server</li><li>Grafana</li><li>Power BI</li></ul>
+          <button class="cs-open" type="button" data-cs="data">Read the Case Study</button>
         </article>
         <article class="proj" data-tone="violet">
           <p class="proj-org">DRDO</p>
-          <h3>A CV that can't be faked</h3>
+          <h3>A CV That Can't Be Faked</h3>
           <p>For my final-year project, our team of three built a prototype for HR that stores verified CV records on a blockchain, so any change shows up. We demonstrated it to the HR team and the lab approved the project.</p>
           <ul class="tags"><li>Blockchain</li><li>SHA-256</li></ul>
+          <button class="cs-open" type="button" data-cs="drdo">Read the Case Study</button>
         </article>
         <article class="proj" data-tone="green">
           <p class="proj-org">University of Edinburgh</p>
           <h3>Scheduling the IPL</h3>
           <p>An optimisation model that plans cricket fixtures while cutting travel. Our team won Best Presentation.</p>
           <ul class="tags"><li>MILP</li><li>Optimisation</li><li>Python</li></ul>
+          <button class="cs-open" type="button" data-cs="ipl">Read the Case Study</button>
         </article>
         <article class="proj" data-tone="green">
           <p class="proj-org">University of Edinburgh</p>
-          <h3>Credit risk modelling</h3>
+          <h3>Credit Risk Modelling</h3>
           <p>A group project predicting credit risk.</p>
-          <ul class="tags"><li>Python</li><li>Machine learning</li></ul>
-          <a class="text-link" href="https://github.com/vanishreethirumaleshkulkarni/CreditRiskModelling-PADM">See the code</a>
+          <ul class="tags"><li>Python</li><li>Machine Learning</li></ul>
+          <a class="text-link" href="https://github.com/vanishreethirumaleshkulkarni/CreditRiskModelling-PADM">See the Code</a>
+          <button class="cs-open" type="button" data-cs="credit">Read the Case Study</button>
         </article>
       </div>
     </div>
@@ -558,26 +612,25 @@
 
   <section class="tools" id="tools">
     <div class="wrap">
-      <h2 class="sec-title" data-split>Tools and Technologies</h2>
+      <h2 class="sec-title" data-split>Skills and Tools</h2>
       <div class="tools-grid">
-        <div class="tg"><h3>Data and Analytics</h3><ul><li>Python (pandas, Keras)</li><li>SQL</li><li>Jupyter</li><li>Power BI</li><li>Grafana</li><li>Machine learning</li><li>Time-series forecasting</li><li>Clustering (HDBSCAN)</li><li>Panel regression</li><li>Optimisation (MILP)</li></ul></div>
-        <div class="tg"><h3>Enterprise Platforms</h3><ul><li>SharePoint Online</li><li>Power Automate</li><li>SQL Server</li></ul></div>
-        <div class="tg"><h3>Engineering and Simulation</h3><ul><li>Siemens Tecnomatix</li><li>Simcenter STAR-CCM+</li></ul></div>
-        <div class="tg"><h3>Development</h3><ul><li>XML</li><li>XSLT</li><li>Java macros</li><li>Blockchain (SHA-256)</li></ul></div>
-        <div class="tg"><h3>Ways of Working</h3><ul><li>Agile (Scrum and Kanban)</li><li>Jira</li><li>Confluence</li><li>User workshops</li><li>User training</li></ul></div>
-        <div class="tg"><h3>Everyday</h3><ul><li>Microsoft Office</li><li>Generative AI tools, with every output checked</li></ul></div>
+        <div class="tg"><h3>Business and Data Analytics</h3><ul><li>Python</li><li>SQL</li><li>Power BI</li><li>Pandas</li><li>Jupyter</li><li>Statistical Analysis</li><li>Predictive Modelling</li></ul></div>
+        <div class="tg"><h3>Machine Learning and Optimisation</h3><ul><li>Keras</li><li>HDBSCAN</li><li>Time-series Forecasting</li><li>Panel Regression</li><li>MILP</li><li>Backtesting</li></ul></div>
+        <div class="tg"><h3>Digital Transformation</h3><ul><li>SharePoint Online</li><li>Power Automate</li><li>SQL Server</li><li>Grafana</li><li>Siemens Tecnomatix</li><li>Jira</li><li>Confluence</li></ul></div>
+        <div class="tg"><h3>Engineering and Automation</h3><ul><li>Simcenter STAR-CCM+</li><li>Java Macros</li><li>Python Automation</li><li>XML</li><li>XSLT</li></ul></div>
+        <div class="tg"><h3>Business and Leadership</h3><ul><li>Stakeholder Management</li><li>Agile</li><li>Scrum</li><li>Kanban</li><li>User Training</li><li>Workshop Facilitation</li><li>Community Leadership</li></ul></div>
       </div>
     </div>
   </section>
 
   <section class="places" id="places">
     <div class="wrap lens-head">
-      <h2 class="sec-title" data-split>Places I've wandered</h2>
+      <h2 class="sec-title" data-split>Places I've Wandered</h2>
       <p class="sec-lede">From the Scottish Highlands and Edinburgh's closes to the Black Forest and the Himalayas.</p>
     </div>
     <div class="lens-rows">
       <div class="lens-row">
-        <figure><img src="highlands-golden-hour.jpg" width="1500" height="840" alt="Vanishree wrapped in a blanket scarf, smiling in front of snow-capped mountains at golden hour"><figcaption>Golden hour in the Scottish Highlands</figcaption></figure>
+        <figure><img src="highlands-golden-hour.jpg" width="1500" height="840" alt="Vanishree wrapped in a blanket scarf, smiling in front of snow-capped mountains at golden hour"><figcaption>Golden Hour in the Scottish Highlands</figcaption></figure>
         <figure><img src="glencoe-buachaille.jpg" width="840" height="1500" alt="Vanishree looking up at a frosted rocky peak in Glencoe"><figcaption>Glencoe</figcaption></figure>
         <figure><img src="dean-village.jpg" width="840" height="1500" alt="Vanishree laughing on a stone bridge in Dean Village, Edinburgh"><figcaption>Dean Village, Edinburgh</figcaption></figure>
         <figure><img src="loch-ness.jpg" width="1500" height="840" alt="Vanishree in low sunlight by the water at Loch Ness, autumn trees behind"><figcaption>Sunlight at Loch Ness</figcaption></figure>
@@ -585,7 +638,7 @@
         <figure><img src="black-forest.jpg" width="1000" height="1500" alt="Vanishree smiling above a forest lake in the Black Forest"><figcaption>Black Forest, Germany</figcaption></figure>
         <figure><img src="glencoe-wind.jpg" width="840" height="1500" alt="Vanishree in a windswept coat on a Highland road beneath a mountain"><figcaption>Windswept in the Highlands</figcaption></figure>
         <figure><img src="himalayas-peaceful.jpg" width="1080" height="1490" loading="lazy" alt="Vanishree in a checked blazer looking out over snowy Himalayan peaks"><figcaption>Peaceful, in the Himalayas</figcaption></figure>
-        <figure><img src="german-riverside.jpg" width="1000" height="1500" alt="Vanishree sitting by a river weir in Germany at sunset"><figcaption>By the river in Germany</figcaption></figure>
+        <figure><img src="german-riverside.jpg" width="1000" height="1500" alt="Vanishree sitting by a river weir in Germany at sunset"><figcaption>By the River in Germany</figcaption></figure>
       </div>
     </div>
   </section>
@@ -593,17 +646,17 @@
   <section class="sarees" id="sarees">
     <div class="wrap sarees-grid">
       <div class="sarees-copy">
-        <h2 class="sec-title" data-split>Sarees, everywhere</h2>
+        <h2 class="sec-title" data-split>Sarees, Everywhere</h2>
         <p class="sec-lede">Home, wherever I am. Under a birch turning gold in a Scottish autumn or on my graduation day, I love wearing a saree and carrying a little of home with me.</p>
       </div>
-      <figure class="reveal-img"><div class="ph"><img src="saree-autumn.jpg" width="1050" height="1400" loading="lazy" alt="Vanishree laughing in a cream and peach saree under a golden birch tree"></div><figcaption>An autumn afternoon in Scotland</figcaption></figure>
-      <figure class="reveal-img lower"><div class="ph"><img src="graduation-saree.jpg" width="1030" height="1400" loading="lazy" alt="Vanishree in her graduation gown over a teal silk saree outside McEwan Hall"></div><figcaption>Graduation day, in a silk saree</figcaption></figure>
+      <figure class="reveal-img"><div class="ph"><img src="saree-autumn.jpg" width="1050" height="1400" loading="lazy" alt="Vanishree laughing in a cream and peach saree under a golden birch tree"></div><figcaption>An Autumn Afternoon in Scotland</figcaption></figure>
+      <figure class="reveal-img lower"><div class="ph"><img src="graduation-saree.jpg" width="1030" height="1400" loading="lazy" alt="Vanishree in her graduation gown over a teal silk saree outside McEwan Hall"></div><figcaption>Graduation Day, in a Silk Saree</figcaption></figure>
     </div>
   </section>
 
   <section class="community" id="community">
     <div class="wrap">
-      <h2 class="sec-title" data-split>Communities I've helped build</h2>
+      <h2 class="sec-title" data-split>Communities I've Helped Build</h2>
       <p class="sec-lede">Spaces where people can be themselves, and the causes I give my time to.</p>
       <div class="stack">
         <article class="stack-card c1">
@@ -620,21 +673,21 @@
           <div class="sc-head">
             <p class="sc-when">College, Bengaluru</p>
             <h3>TEDxCITBengaluru</h3>
-            <p class="sc-role">Founding team, social media lead</p>
+            <p class="sc-role">Founding Team, Social Media Lead</p>
           </div>
           <div class="sc-body">
             <p>I ran our social media and helped organise our first three events.</p>
             <ul class="events">
-              <li class="ev-iri">Iridescence<small>Our first event</small></li>
+              <li class="ev-iri">Iridescence<small>Our First Event</small></li>
               <li class="ev-thr">Thrive<small>TEDxCITBengaluruWomen</small></li>
-              <li class="ev-eli">Elixir<small>Our third event</small></li>
+              <li class="ev-eli">Elixir<small>Our Third Event</small></li>
             </ul>
           </div>
         </article>
         <article class="stack-card c3">
           <div class="sc-head">
             <p class="sc-when">Daimler Truck, Bengaluru</p>
-            <h3>Bringing the team together</h3>
+            <h3>Bringing the Team Together</h3>
             <p class="sc-role">I led our team's engagement activities</p>
           </div>
           <div class="sc-body">
@@ -649,7 +702,7 @@
         <article class="stack-card c4">
           <div class="sc-head">
             <p class="sc-when">Bengaluru and Edinburgh</p>
-            <h3>Giving back</h3>
+            <h3>Giving Back</h3>
             <p class="sc-role">Volunteering, wherever I live</p>
           </div>
           <div class="sc-body">
@@ -665,16 +718,16 @@
       </div>
 
       <div class="fun">
-        <h2 class="sec-title" data-split>A few fun facts</h2>
+        <h2 class="sec-title" data-split>A Few Fun Facts</h2>
         <div class="fun-grid">
-          <figure class="fun-tile fun-photo fp-coo"><img src="highland-coo.jpg" width="844" height="1500" loading="lazy" alt="Vanishree hugging a giant Highland cow soft toy in a shop"><figcaption>Made a fluffy friend in Scotland</figcaption></figure>
-          <div class="fun-tile fun-fact ff1"><small>Fun fact</small>I won an e-bike for a bioplastic idea.</div>
-          <figure class="fun-tile fun-photo fp-bike"><img src="ebike.jpg" width="1178" height="672" loading="lazy" alt="Vanishree sitting on her green and black e-bike in front of a moss wall"><figcaption>The e-bike itself</figcaption></figure>
-          <div class="fun-tile fun-fact ff2"><small>Fun fact</small>I speak English, Hindi and Kannada, and I'm learning German and Russian.</div>
-          <div class="fun-tile fun-fact ff3"><small>Fun fact</small>I'm a Rajya Puraskar Guide from my Scouts and Guides days.</div>
-          <figure class="fun-tile fun-photo fp-snow"><img src="first-snow.jpg" width="1500" height="840" loading="lazy" alt="Vanishree laughing with her arms wide open in falling snow at night"><figcaption>Snow day, pure joy</figcaption></figure>
-          <figure class="fun-tile fun-photo fp-play"><img src="playground.jpg" width="1128" height="1500" loading="lazy" alt="Vanishree waving from inside a rope climbing frame in a park"><figcaption>Never too old for a climbing frame</figcaption></figure>
-          <div class="fun-tile fun-fact ff4 ff-wide"><small>Fun fact</small>I'm still working on public speaking, and I say yes to it anyway.</div>
+          <figure class="fun-tile fun-photo fp-coo"><img src="highland-coo.jpg" width="844" height="1500" loading="lazy" alt="Vanishree hugging a giant Highland cow soft toy in a shop"><figcaption>Made a Fluffy Friend in Scotland</figcaption></figure>
+          <div class="fun-tile fun-fact ff1"><small>Fun Fact</small>I won an e-bike for a bioplastic idea.</div>
+          <figure class="fun-tile fun-photo fp-bike"><img src="ebike.jpg" width="1178" height="672" loading="lazy" alt="Vanishree sitting on her green and black e-bike in front of a moss wall"><figcaption>The E-Bike Itself</figcaption></figure>
+          <div class="fun-tile fun-fact ff2"><small>Fun Fact</small>I speak English, Hindi and Kannada, and I'm learning German and Russian.</div>
+          <div class="fun-tile fun-fact ff3"><small>Fun Fact</small>I'm a Rajya Puraskar Guide from my Scouts and Guides days.</div>
+          <figure class="fun-tile fun-photo fp-snow"><img src="first-snow.jpg" width="1500" height="840" loading="lazy" alt="Vanishree laughing with her arms wide open in falling snow at night"><figcaption>Snow Day, Pure Joy</figcaption></figure>
+          <figure class="fun-tile fun-photo fp-play"><img src="playground.jpg" width="1128" height="1500" loading="lazy" alt="Vanishree waving from inside a rope climbing frame in a park"><figcaption>Never Too Old for a Climbing Frame</figcaption></figure>
+          <div class="fun-tile fun-fact ff4 ff-wide"><small>Fun Fact</small>I'm still working on public speaking, and I say yes to it anyway.</div>
         </div>
       </div>
     </div>
@@ -683,20 +736,20 @@
   <section class="creds" id="achievements">
     <div class="wrap creds-grid">
       <div class="creds-side">
-        <h2 class="sec-title" data-split>Achievements and recognition</h2>
+        <h2 class="sec-title" data-split>Achievements and Recognition</h2>
         <div class="creds-photo"><img src="blazer.jpg" width="1000" height="1500" loading="lazy" alt="Vanishree in a beige blazer, smiling in front of a leafy hedge"></div>
       </div>
       <div>
         <ul class="awards">
           <li><b>The Edinburgh Award: Climate and Sustainability Leadership</b><span>University of Edinburgh, October 2026</span></li>
           <li><b>The Edinburgh Award: Business School Global Employability</b><span>University of Edinburgh, July 2026</span></li>
-          <li><b>First place, EcoSprint 1.0</b><span>Daimler Truck Innovation Center India</span></li>
+          <li><b>First Place, EcoSprint 1.0</b><span>Daimler Truck Innovation Center India</span></li>
           <li><b>Recognised as a Women Innovator on World IP Day</b><span>Daimler Truck Innovation Center India</span></li>
-          <li><b>Best Presentation, IPL scheduling optimisation project</b><span>University of Edinburgh</span></li>
-          <li><b>Session chair, Decarbonisation Pathways Conference on carbon credits</b><span>University of Edinburgh Business School</span></li>
+          <li><b>Best Presentation, IPL Scheduling Optimisation Project</b><span>University of Edinburgh</span></li>
+          <li><b>Session Chair, Decarbonisation Pathways Conference on Carbon Credits</b><span>University of Edinburgh Business School</span></li>
           <li><b>MSc Business Analytics, Merit</b><span>University of Edinburgh</span></li>
           <li><b>BE Computer Science, First Class with Distinction</b><span>Cambridge Institute of Technology</span></li>
-          <li><b>Rajya Puraskar Guide</b><span>Bharat Scouts and Guides; co-curricular activities captain at school</span></li>
+          <li><b>Rajya Puraskar Guide</b><span>Bharat Scouts and Guides; Co-curricular Activities Captain at School</span></li>
         </ul>
         <div class="certs">
           <h3>Certificates</h3>
@@ -708,33 +761,33 @@
 
   <section class="lens" id="lens">
     <div class="wrap lens-head">
-      <h2 class="sec-title" data-split>Through my lens</h2>
+      <h2 class="sec-title" data-split>Through My Lens</h2>
       <p class="sec-lede">I love photography: quiet streets, old stone against a blue sky, tea by the window, temples in the mountains. Here are a few of my favourites.</p>
     </div>
     <div class="wrap">
       <div class="masonry">
         <div class="m-col">
-          <figure class="shot"><img src="himalayan-peaks.jpg" width="1080" height="636" loading="lazy" alt="Snow-covered Himalayan peaks in warm, low light"><figcaption>Himalayan peaks, Uttarakhand</figcaption></figure>
+          <figure class="shot"><img src="himalayan-peaks.jpg" width="1080" height="636" loading="lazy" alt="Snow-covered Himalayan peaks in warm, low light"><figcaption>Himalayan Peaks, Uttarakhand</figcaption></figure>
           <figure class="shot"><img src="ramsay-garden.jpg" width="788" height="1400" loading="lazy" alt="White and red-trimmed turreted buildings of Ramsay Garden above bare winter trees"><figcaption>Ramsay Garden, Edinburgh</figcaption></figure>
-          <figure class="shot"><img src="tea-with-a-view.jpg" width="936" height="1400" loading="lazy" alt="A glass mug of tea on a windowsill overlooking rooftops and autumn trees"><figcaption>Tea with a view, three days after finally finding the strainer</figcaption></figure>
-          <figure class="shot"><img src="tungnath-temple.jpg" width="945" height="1400" loading="lazy" alt="A stone temple with a colourful doorway above fresh snow under a deep blue sky"><figcaption>Tungnath, the world's highest Shiva temple</figcaption></figure>
+          <figure class="shot"><img src="tea-with-a-view.jpg" width="936" height="1400" loading="lazy" alt="A glass mug of tea on a windowsill overlooking rooftops and autumn trees"><figcaption>Tea with a View, Three Days after Finally Finding the Strainer</figcaption></figure>
+          <figure class="shot"><img src="tungnath-temple.jpg" width="945" height="1400" loading="lazy" alt="A stone temple with a colourful doorway above fresh snow under a deep blue sky"><figcaption>Tungnath, the World's Highest Shiva Temple</figcaption></figure>
           <figure class="shot"><img src="dean-village-view.jpg" width="720" height="1280" loading="lazy" alt="The Water of Leith running past old buildings in Dean Village"><figcaption>Dean Village, Edinburgh</figcaption></figure>
-          <figure class="shot"><img src="afternoon-light.jpg" width="920" height="1400" loading="lazy" alt="A sunlit Edinburgh street of tall stone tenements with red berries in the foreground"><figcaption>Afternoon light, Edinburgh</figcaption></figure>
+          <figure class="shot"><img src="afternoon-light.jpg" width="920" height="1400" loading="lazy" alt="A sunlit Edinburgh street of tall stone tenements with red berries in the foreground"><figcaption>Afternoon Light, Edinburgh</figcaption></figure>
         </div>
         <div class="m-col">
-          <figure class="shot"><video class="lens-video" src="day6-river.mp4" poster="day6-river-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Sunlight through trees beside a fast green river"></video><figcaption>Day 6, by the river</figcaption></figure>
+          <figure class="shot"><video class="lens-video" src="day6-river.mp4" poster="day6-river-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="Sunlight through trees beside a fast green river"></video><figcaption>Day 6, by the River</figcaption></figure>
           <figure class="shot"><img src="edinburgh-castle.jpg" width="923" height="1400" loading="lazy" alt="Edinburgh Castle on its rock above autumn trees"><figcaption>Edinburgh Castle</figcaption></figure>
-          <figure class="shot"><img src="summer-is-here.jpg" width="788" height="1400" loading="lazy" alt="A punnet of strawberries held up against a sunny Edinburgh street"><figcaption>Summer is here</figcaption></figure>
-          <figure class="shot"><img src="tungnath-trek.jpg" width="928" height="1400" loading="lazy" alt="Tall trees casting shadows across a snowy trail"><figcaption>On the Tungnath trek</figcaption></figure>
-          <figure class="shot"><img src="old-town-spire.jpg" width="788" height="1400" loading="lazy" alt="A church spire and stone tenements against a bright blue sky with clouds"><figcaption>Blue skies over the Old Town</figcaption></figure>
+          <figure class="shot"><img src="summer-is-here.jpg" width="788" height="1400" loading="lazy" alt="A punnet of strawberries held up against a sunny Edinburgh street"><figcaption>Summer Is Here</figcaption></figure>
+          <figure class="shot"><img src="tungnath-trek.jpg" width="928" height="1400" loading="lazy" alt="Tall trees casting shadows across a snowy trail"><figcaption>On the Tungnath Trek</figcaption></figure>
+          <figure class="shot"><img src="old-town-spire.jpg" width="788" height="1400" loading="lazy" alt="A church spire and stone tenements against a bright blue sky with clouds"><figcaption>Blue Skies over the Old Town</figcaption></figure>
         </div>
         <div class="m-col">
           <figure class="shot"><img src="jageshwar-dham.jpg" width="963" height="1400" loading="lazy" alt="An ancient stone temple beneath tall deodar trees in the mist"><figcaption>Jageshwar Dham, Uttarakhand</figcaption></figure>
-          <figure class="shot"><img src="princes-street.jpg" width="1400" height="797" loading="lazy" alt="Looking down over Princes Street and Edinburgh's New Town on a grey day"><figcaption>Princes Street from above</figcaption></figure>
-          <figure class="shot"><img src="autumn-path.jpg" width="788" height="1400" loading="lazy" alt="A path curving under golden autumn trees"><figcaption>An autumn walk</figcaption></figure>
+          <figure class="shot"><img src="princes-street.jpg" width="1400" height="797" loading="lazy" alt="Looking down over Princes Street and Edinburgh's New Town on a grey day"><figcaption>Princes Street from Above</figcaption></figure>
+          <figure class="shot"><img src="autumn-path.jpg" width="788" height="1400" loading="lazy" alt="A path curving under golden autumn trees"><figcaption>An Autumn Walk</figcaption></figure>
           <figure class="shot"><img src="old-college.jpg" width="720" height="1280" loading="lazy" alt="The dome of Old College with its golden statue on top"><figcaption>Old College, University of Edinburgh</figcaption></figure>
-          <figure class="shot"><img src="serene-days.jpg" width="952" height="1400" loading="lazy" alt="A lone bench in a sunny park under a large tree"><figcaption>Serene days</figcaption></figure>
-          <figure class="shot"><img src="rushing-water.jpg" width="720" height="1280" loading="lazy" alt="White water rushing over dark rocks"><figcaption>Rushing water</figcaption></figure>
+          <figure class="shot"><img src="serene-days.jpg" width="952" height="1400" loading="lazy" alt="A lone bench in a sunny park under a large tree"><figcaption>Serene Days</figcaption></figure>
+          <figure class="shot"><img src="rushing-water.jpg" width="720" height="1280" loading="lazy" alt="White water rushing over dark rocks"><figcaption>Rushing Water</figcaption></figure>
         </div>
       </div>
     </div>
@@ -744,10 +797,10 @@
   <section class="contact" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <h2 class="reveal">Say hello.</h2>
+        <h2 class="reveal">Say Hello.</h2>
         <p class="reveal">I'm always happy to talk about technology, sustainability, or a good idea that hasn't happened yet.</p>
         <div class="cta reveal">
-          <a class="btn primary" href="mailto:vanishreethirumaleshkulkarni@gmail.com">Email me</a>
+          <a class="btn primary" href="mailto:vanishreethirumaleshkulkarni@gmail.com">Email Me</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/vanishreethirumaleshkulkarni/">LinkedIn</a>
           <a class="btn ghost" href="https://github.com/vanishreethirumaleshkulkarni">GitHub</a>
           <a class="btn ghost" href="CV%20Vanishree%20Thirumalesh%20Kulkarni.pdf" download>Download CV</a>
@@ -755,9 +808,23 @@
       </div>
       <div class="hello-photo reveal"><img src="say-hello.jpg" width="1500" height="840" loading="lazy" alt="Vanishree smiling, leaning on a wooden fence in a park"></div>
     </div>
-    <div class="wrap foot"><span>© Vanishree Thirumalesh Kulkarni</span><a href="#main" data-scroll-to>Back to top</a></div>
+    <div class="wrap foot"><span>© Vanishree Thirumalesh Kulkarni</span><a href="#main" data-scroll-to>Back to Top</a></div>
   </section>
 </main>
+
+<div class="cs" id="cs" hidden>
+  <div class="cs-backdrop" data-cs-close></div>
+  <aside class="cs-panel" role="dialog" aria-modal="true" aria-labelledby="cs-title" data-lenis-prevent tabindex="-1">
+    <button class="cs-close" type="button" data-cs-close aria-label="Close case study"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="cs-inner">
+      <p class="cs-meta" id="cs-meta"></p>
+      <h2 class="cs-title" id="cs-title"></h2>
+      <div class="cs-body" id="cs-body"></div>
+      <div class="cs-foot"><a class="text-link" id="cs-code" href="#" hidden>See the Code</a><button class="cs-next" type="button" id="cs-next">Next Case Study</button></div>
+    </div>
+  </aside>
+</div>
+<script type="application/json" id="cs-data">[{"id": "cfd", "meta": "Daimler Truck, Aerodynamics Team, 2022", "title": "Taking the Clicking out of Engineering", "overview": "During my internship in the CFD and aerodynamics team at Daimler Truck, I automated the way the team built meshes for its airflow simulations.", "problem": "A truck's shape has a direct effect on its fuel use, so the team ran simulation after simulation. Every simulation needs a mesh, and building one meant an engineer clicking through each small step by hand. It was slow, repetitive work that took time away from the analysis itself.", "role": "I owned the automation from start to finish: learning how the team worked, then designing and writing the scripts.", "approach": "I started by learning the language of CFD and aerodynamics, and how a truck's aerodynamics links to its fuel economy. Once I understood the meshing process, I customised the built-in Java macro scripting in Simcenter STAR-CCM+ into a single batch script that runs the whole process, and wrote supporting scripts in Python.", "tech": ["Simcenter STAR-CCM+", "Java Macros", "Python Automation"], "results": "Meshing went from a manual, click-by-click job to one script that runs on its own, giving the team's engineers their time back for the actual engineering.", "learning": "Picking up a new field quickly starts with its language. Once I understood what the engineers cared about, it became obvious where automation would help most."}, {"id": "chicago", "meta": "MSc Dissertation, University of Edinburgh, 2026", "title": "Do Crime Hotspots Move When Businesses Close?", "overview": "My MSc dissertation, supervised by Ben Moews, looked at how changes in Chicago's business landscape relate to where crime concentrates, across 23 years from 2003 to 2025.", "problem": "Cities have limited resources for policing and regeneration. If business closures make crime hotspots worse, planners and police need to know where and when, so support reaches a neighbourhood before problems take root.", "role": "I owned the research end to end: the question, the data pipeline, the analysis, the interpretation and the policy recommendations.", "approach": "I pulled crime incidents, 23 years of business licences (sorted into five theory-based groups) and the Hardship Index through the Chicago Data Portal API. I found each year's hotspots with HDBSCAN clustering, choosing its settings with DBCV and stability, and followed hotspots from year to year by matching their centres. I then ran two-way fixed-effects panel regressions across Chicago's 77 community areas, with lagged predictors and cluster-robust errors.", "tech": ["Python", "HDBSCAN", "Panel Regression", "Chicago Data Portal API"], "results": "Crime didn't move somewhere else when businesses closed. It dug in. Business closures in one year were followed by more intense hotspots the next, a statistically significant effect, and some hotspots lasted all 23 years. I turned the findings into five policy recommendations.", "learning": "Using AI responsibly. Generative AI helped me build the pipeline, but I verified every output: I cross-checked cluster counts, reproduced the regressions under other specifications and read every source. The research design and the interpretation are my own.", "code": "https://github.com/vanishreethirumaleshkulkarni/Business-Landscape-Change-and-Crime-HotSpot-Evolution-A-Density-Spatiotemporal-Analysis-Of-Chicago"}, {"id": "carbon", "meta": "MSc Research, University of Edinburgh Business School, 2025 to 2026", "title": "Can You Predict Tomorrow's Carbon Price?", "overview": "A self-initiated research project, supervised by Professor Luca Taschini and Dr Adam Ntakaris, asking whether the EU carbon allowance price will go up or down the next day.", "problem": "EU companies have to buy permits for the carbon they emit, and those permits trade every day like shares. The price moves with energy markets, trader positioning and policy, so better short-term signals help companies and traders manage cost and risk.", "role": "I designed and ran the whole project, from building the dataset to modelling and evaluation, with guidance from my supervisors.", "approach": "I built a dataset from five areas: energy futures, trader positioning, auction results, options-implied measures and macro data, with every feature lagged by a day so the model never saw the future. I engineered features such as spark and dark spreads and auction surprises, compared simple baselines (AR(1), OLS and Lasso) with a CNN autoencoder feeding a linear model, built a custom learnable normalisation layer, and tested every model over expanding windows through time.", "tech": ["Python", "Keras", "Time-series Forecasting", "Backtesting"], "results": "My neural network beat both a coin flip and the standard baseline at calling the next day's direction, tested on exactly the same windows.", "learning": "Tuning each setting on its own and then combining the \"best\" ones made the model worse, because the settings interact. It taught me to test my own assumptions and to tune things together.", "code": "https://github.com/vanishreethirumaleshkulkarni/EUA"}, {"id": "ecosprint", "meta": "EcoSprint 1.0, Daimler Truck", "title": "Bio-Based Cable Ties for Trucks", "overview": "For EcoSprint, Daimler Truck's sustainable vehicle design challenge, I led a team that set out to replace the fossil-based plastic cable ties on trucks with a bio-based alternative.", "problem": "Every truck uses hundreds of heavy-duty cable ties to hold its wiring and pipes. At the end of the truck's life they're cut off and thrown away, not recycled. The challenge asked teams to replace plastic with a bio-based material.", "role": "I spotted the problem on a plant visit in Germany, formed and led a team of three, and drove the conversations with suppliers and senior stakeholders.", "approach": "I found Arkema's castor-based bio-polyamide (PA 11) as a replacement for the fossil-based PA 12, and compared their mechanical properties: tensile strength, stress and strain. They matched. The tie designs belonged to Daimler Truck North America, so I worked with them to get the designs, and looked at 3D printing against injection moulding. When HellermannTyton first said no to a trial in their mould, we kept talking until Arkema agreed to fund it. I presented the idea to board members and chief engineers.", "tech": ["Materials Comparison", "3D Printing vs Injection Moulding", "Stakeholder Management"], "results": "We won first place at EcoSprint 1.0, and each of us won an e-bike. A senior Daimler Truck North America sponsor took the idea forward, and prototype ties made with Arkema's material, with a supplier-certified 46% lower carbon footprint, went into vehicle testing.", "learning": "A good idea is only the start. Change happens when the technical, commercial and human sides line up."}, {"id": "sharepoint", "meta": "Daimler Truck, 2023", "title": "Moving People to New Tools", "overview": "My first independent project at Daimler Truck: moving a team's site from SharePoint Server to SharePoint Online.", "problem": "SharePoint Server was reaching the end of its support, and Daimler Truck decided to move to SharePoint Online across the group. The team needed a new site that worked for them and met the group's strict security and data-privacy rules.", "role": "I ran it end to end on my own: requirements, design, build, rollout and training.", "approach": "I gathered requirements from the internal client, checked what was possible within the group's IT security and data-privacy architecture, and agreed the must-haves. I designed and built the new site, including a simple Power Automate button flow, and managed the work with Kanban. After go-live, I made tutorial videos, wrote Confluence guides and recorded training sessions.", "tech": ["SharePoint Online", "Power Automate", "Confluence", "Kanban"], "results": "The team moved onto the new site and had videos, guides and recorded sessions to help them find their way around it on their own.", "learning": "A migration is as much about people as technology. The build was only half the job; the training is what made the new site stick. It was also one of the most fun projects I've worked on."}, {"id": "tecnomatix", "meta": "Daimler Truck, 2023 to 2025", "title": "Building What Planners Asked For", "overview": "I built Daimler Truck-specific features in Siemens Tecnomatix for the plant planners, and led its support and administration.", "problem": "After Daimler Truck split from Mercedes-Benz, applications the plant planners relied on were due to be retired. The planners needed those capabilities inside Tecnomatix, the tool they use to plan stations and assembly lines.", "role": "I was the developer of the new features and led a small support team of two other consultants.", "approach": "I gathered requirements in workshops and meetings with the planners and worked in Scrum with Jira. I built the features in XML and XSLT, including a one-click importer that brings 3D engineering drawings straight into Tecnomatix, so planners can assign paths to stations and assembly lines. On the support side, I managed users and access across the production, integration and test environments for teams in Germany, the USA and India, and supported the move to Windows 11 and the Windows Server migration. Everything was documented in Confluence.", "tech": ["Siemens Tecnomatix", "XML", "XSLT", "Jira", "Confluence", "Scrum"], "results": "Planners could import 3D drawings in one click instead of going through a third-party application, saving time every week for them and for the data provisioning team. Users in three countries had the right access, in the right environment.", "learning": "The best features come from listening to the people who use them. The importer started as a request from the planners themselves."}, {"id": "data", "meta": "Daimler Truck, Plant IT, 2022 to 2023", "title": "Making Data Speak Up", "overview": "Two pieces of work from my graduate traineeship in the plant IT team: a real-time data-quality monitor for plant sensor data, and improvements to the Supplier Quality Dashboard.", "problem": "Plants produce high-frequency sensor data, and missing or faulty values can easily go unnoticed. Supplier quality data has a similar challenge: it needs to reach the right people, and only the right people, so faulty parts are caught before they ship.", "role": "I built the monitoring proof of concept, and enhanced the dashboard and set up its row-level security as part of the team.", "approach": "For the proof of concept, a Python script generated simulated sensor readings every two seconds into SQL Server. Grafana read the data, and alert rules emailed the responsible colleague whenever values went missing, looked like outliers or seemed anomalous. The Supplier Quality Dashboard is the gateway for supplier quality data at Daimler Truck: it flags parts that fall outside agreed limits and triggers feedback emails to the supplier. I added enhancements and set up row-level security so each person sees only the data they're entitled to.", "tech": ["Python", "SQL Server", "Grafana", "Power BI"], "results": "The prototype showed the team that data-quality problems could be caught in real time, and the dashboard showed each person only the data they were entitled to.", "learning": "Data is only useful when problems surface quickly and reach the right person, so I now think about alerts and access as part of the design, not an afterthought."}, {"id": "drdo", "meta": "DRDO, LRDE, Bengaluru, 2021 to 2022", "title": "A CV That Can't Be Faked", "overview": "My final-year project in the HR department of LRDE, DRDO's Electronics and Radar Development Establishment: a prototype system for verifying CVs.", "problem": "Printed CVs make it easy to leave things out, and online profiles make it easy to exaggerate. HR needed a record that couldn't be quietly changed once it had been verified.", "role": "I was one of a team of three who built the prototype on the DRDO intranet.", "approach": "We proposed a blockchain-style CV, verified by HR and tracked permanently. Each record is hashed with SHA-256, so any change to it shows up straight away.", "tech": ["Blockchain", "SHA-256"], "results": "We demonstrated the prototype to LRDE's HR staff, and the lab approved the research project.", "learning": "Trust in data can be designed in from the start, not only checked after the fact."}, {"id": "ipl", "meta": "MSc Business Analytics, University of Edinburgh", "title": "Scheduling the IPL", "overview": "A prescriptive analytics team project: planning IPL cricket fixtures.", "problem": "The IPL sends teams across a huge country. A poorly planned schedule means more travel, more cost and more tired players.", "role": "I was part of the team that built the model and presented it.", "approach": "We framed the fixture list as a mixed-integer linear programme that minimised travel while balancing the tournament's scheduling constraints.", "tech": ["MILP", "Optimisation"], "results": "Our team won Best Presentation.", "learning": "Explaining an optimisation model simply matters as much as building it."}, {"id": "credit", "meta": "MSc Business Analytics, University of Edinburgh", "title": "Credit Risk Modelling", "overview": "A group project for the Predictive Analytics and Modelling of Data course: predicting credit risk.", "problem": "Lenders need to estimate how likely a borrower is to default before they lend, so they can price risk fairly and avoid losses.", "role": "I worked in a team, sharing the data cleaning, analysis and model development in one collaborative workspace.", "approach": "We cleaned and explored the data, then developed and compared predictive models of credit risk.", "tech": ["Python", "Jupyter", "Predictive Modelling"], "results": "A complete credit risk analysis and model, with the code shared on GitHub.", "learning": "Working in one shared codebase taught me how much clear structure and communication matter in a data team.", "code": "https://github.com/vanishreethirumaleshkulkarni/CreditRiskModelling-PADM"}]</script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
@@ -1232,6 +1299,68 @@
     document.querySelectorAll('.fav-copy p').forEach(p => p.classList.add('lit'));
     root.classList.remove('js');
   }
+})();
+</script>
+
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById('cs-data').textContent);
+  const order = data.map(d => d.id), byId = Object.fromEntries(data.map(d => [d.id, d]));
+  const root = document.getElementById('cs'), panel = root.querySelector('.cs-panel'), backdrop = root.querySelector('.cs-backdrop');
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const SECTIONS = [['overview', 'Overview'], ['problem', 'Business Problem'], ['role', 'My Role'], ['approach', 'Approach'], ['tech', 'Technology'], ['results', 'Results'], ['learning', 'Learning']];
+  let current = null, opener = null;
+  function render(id) {
+    const d = byId[id]; current = id;
+    $('cs-meta').textContent = d.meta; $('cs-title').textContent = d.title;
+    $('cs-body').innerHTML = SECTIONS.map(([k, label]) => {
+      const v = d[k]; if (!v) return '';
+      const body = Array.isArray(v) ? '<ul class="tags">' + v.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>' : `<p>${esc(v)}</p>`;
+      return `<section class="cs-sec ${k}"><h3>${label}</h3>${body}</section>`;
+    }).join('');
+    const code = $('cs-code'); if (d.code) { code.href = d.code; code.hidden = false; } else code.hidden = true;
+    const next = byId[order[(order.indexOf(id) + 1) % order.length]];
+    $('cs-next').textContent = 'Next: ' + next.title;
+    panel.scrollTop = 0;
+    if (window.gsap && !reduce) gsap.fromTo(panel.querySelectorAll('.cs-meta, .cs-title, .cs-sec, .cs-foot'), { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .8, ease: 'expo.out', stagger: .045, delay: .12 });
+  }
+  function open(id, from) {
+    opener = from || document.activeElement;
+    render(id);
+    root.hidden = false; document.documentElement.classList.add('cs-lock');
+    if (window.__lenis) window.__lenis.stop();
+    if (window.gsap && !reduce) {
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' });
+      gsap.fromTo(panel, { xPercent: 100 }, { xPercent: 0, duration: .9, ease: 'expo.out' });
+    }
+    panel.focus({ preventScroll: true });
+  }
+  function close() {
+    if (root.hidden) return;
+    const done = () => { root.hidden = true; document.documentElement.classList.remove('cs-lock'); if (window.__lenis) window.__lenis.start(); if (opener && opener.focus) opener.focus({ preventScroll: true }); };
+    if (window.gsap && !reduce) {
+      gsap.to(backdrop, { opacity: 0, duration: .4, ease: 'power2.in' });
+      gsap.to(panel, { xPercent: 100, duration: .55, ease: 'expo.in', onComplete: done });
+    } else done();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.cs-open'); if (b) { e.preventDefault(); open(b.dataset.cs, b); return; }
+    if (e.target.closest('[data-cs-close]')) close();
+  });
+  $('cs-next').addEventListener('click', () => render(order[(order.indexOf(current) + 1) % order.length]));
+  document.addEventListener('keydown', e => {
+    if (root.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Tab') {
+      const f = [...panel.querySelectorAll('button, a[href]:not([hidden])')].filter(el => !el.hidden && el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 })();
 </script>
 </body>
