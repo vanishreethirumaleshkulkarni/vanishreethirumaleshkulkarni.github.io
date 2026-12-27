@@ -1,6 +1,6 @@
 # Hi, I'm Vanishree
 
-Engineer by training, analyst by habit, always looking for the greener option.
+Engineer by training, Analyst by habit, always looking for the greener option.
 
 I spent three years in IT at Daimler Truck Innovation Center India, working between engineers, plant planners and IT. In 2026 I finished an MSc in Business Analytics at the University of Edinburgh. I like work where technology, people and sustainability meet.
 
